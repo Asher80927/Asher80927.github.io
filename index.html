@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>G-Net | Foreign Trade Website Demo</title>
+    <meta
+      name="description"
+      content="A modern B2B foreign trade enterprise website and product inquiry demo built for WordPress-style independent sites."
+    />
+    <link rel="icon" href="assets/g-net-logo-symbol.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              graphite: "#1f2933",
+              ink: "#101820",
+              forest: "#0f4f3f",
+              mint: "#d9f3ea",
+              amber: "#c88a24",
+              paper: "#f7f5ef"
+            },
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+            },
+            boxShadow: {
+              soft: "0 24px 80px rgba(16, 24, 32, 0.12)"
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-[#fbfaf7] text-ink antialiased">
+    <header class="sticky top-0 z-50 border-b border-black/10 bg-[#fbfaf7]/90 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+        <a href="#hero" class="flex items-center gap-3" aria-label="G-Net home">
+          <span class="grid h-12 w-12 place-items-center overflow-visible">
+            <img src="assets/g-net-logo-symbol.png" alt="G-Net logo symbol" class="h-11 w-11 object-contain drop-shadow-[0_1px_2px_rgba(16,24,32,0.24)]" />
+          </span>
+          <span>
+            <span class="block text-sm font-semibold tracking-wide">G-Net</span>
+            <span class="block text-xs text-graphite/65" data-i18n="brand.tagline">B2B sourcing and export</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-7 text-sm font-medium text-graphite/75 lg:flex" aria-label="Primary navigation">
+          <a class="nav-link" href="#categories" data-i18n="nav.products">Products</a>
+          <a class="nav-link" href="#solutions" data-i18n="nav.solutions">Solutions</a>
+          <a class="nav-link" href="#company" data-i18n="nav.capability">Capability</a>
+          <a class="nav-link" href="#markets" data-i18n="nav.markets">Markets</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </nav>
+
+        <div class="hidden items-center gap-3 lg:flex">
+          <select class="rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-graphite shadow-sm transition focus:border-forest focus:outline-none focus:ring-4 focus:ring-mint" aria-label="Language selector" data-lang-switcher>
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="ar">Arabic</option>
+          </select>
+          <a href="#inquiry" class="rounded-md bg-forest px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:bg-[#0b3d31] hover:shadow-soft" data-i18n="cta.sendInquiry">
+            Send Inquiry
+          </a>
+        </div>
+
+        <button
+          class="grid h-10 w-10 place-items-center rounded-md border border-black/10 bg-white lg:hidden"
+          type="button"
+          data-mobile-menu
+          aria-label="Open mobile menu"
+          aria-expanded="false"
+        >
+          <span class="menu-line"></span>
+        </button>
+      </div>
+
+      <div class="mobile-panel border-t border-black/10 bg-white px-5 lg:hidden" data-mobile-panel data-open="false" aria-hidden="true">
+        <nav class="grid gap-3 py-4 text-sm font-medium text-graphite" aria-label="Mobile navigation">
+          <a href="#categories" data-i18n="nav.products">Products</a>
+          <a href="#solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="#company" data-i18n="nav.capability">Capability</a>
+          <a href="#markets" data-i18n="nav.markets">Markets</a>
+          <a href="#faq">FAQ</a>
+          <select class="rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-graphite shadow-sm transition focus:border-forest focus:outline-none focus:ring-4 focus:ring-mint" aria-label="Mobile language selector" data-lang-switcher>
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="ar">Arabic</option>
+          </select>
+          <a href="#inquiry" class="mt-2 rounded-md bg-forest px-4 py-3 text-center font-semibold text-white transition duration-200 hover:scale-[1.02] hover:bg-[#0b3d31]" data-i18n="cta.sendInquiry">Send Inquiry</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="relative overflow-hidden">
+        <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-8 lg:py-24">
+          <div class="max-w-2xl">
+            <p class="mb-5 inline-flex rounded-md border border-forest/20 bg-mint px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-forest" data-i18n="hero.eyebrow">
+              WordPress B2B Inquiry Site Demo
+            </p>
+            <h1 class="text-4xl font-semibold leading-tight text-ink sm:text-5xl lg:text-6xl" data-i18n="hero.title">
+              Build a credible export website that turns buyers into inquiries.
+            </h1>
+            <p class="mt-6 max-w-xl text-base leading-8 text-graphite/75 sm:text-lg" data-i18n="hero.copy">
+              G-Net presents a modern foreign trade website structure for manufacturers, sourcing teams, and wholesale suppliers who need product visibility, multilingual reach, and fast buyer communication.
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#inquiry" class="rounded-md bg-forest px-6 py-3 text-center text-sm font-semibold text-white shadow-soft transition duration-200 hover:scale-[1.02] hover:bg-[#0b3d31] hover:shadow-soft" data-i18n="cta.quote">
+                Request a Quote
+              </a>
+              <a href="#products" class="rounded-md border border-black/15 bg-white px-6 py-3 text-center text-sm font-semibold text-graphite transition duration-200 hover:scale-[1.02] hover:border-forest/50 hover:text-forest hover:shadow-sm" data-i18n="cta.products">
+                View Products
+              </a>
+            </div>
+            <div class="mt-9 flex flex-wrap gap-3 text-sm text-graphite/70">
+              <span class="rounded-md border border-black/10 bg-white px-3 py-2" data-i18n="hero.badgeOem">OEM support</span>
+              <span class="rounded-md border border-black/10 bg-white px-3 py-2" data-i18n="hero.badgeLanguage">Multilingual ready</span>
+              <span class="rounded-md border border-black/10 bg-white px-3 py-2" data-i18n="hero.badgeSeo">SEO structure</span>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="absolute -left-8 top-10 hidden h-24 w-24 rounded-full bg-amber/20 blur-2xl lg:block"></div>
+            <figure class="overflow-hidden rounded-lg border border-black/10 bg-white shadow-soft">
+              <img
+                src="assets/hero-trade-operations.png"
+                alt="Modern export operations with industrial product samples and inspection materials"
+                class="aspect-[16/11] w-full object-cover"
+              />
+            </figure>
+            <div class="absolute bottom-5 left-5 right-5 grid gap-3 rounded-md border border-white/40 bg-white/90 p-4 shadow-soft backdrop-blur md:left-auto md:w-72">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-forest" data-i18n="hero.flowTitle">Buyer response flow</p>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-md bg-paper p-3">
+                  <p class="text-lg font-semibold">24h</p>
+                  <p class="text-xs text-graphite/60" data-i18n="hero.reply">Reply</p>
+                </div>
+                <div class="rounded-md bg-paper p-3">
+                  <p class="text-lg font-semibold">38+</p>
+                  <p class="text-xs text-graphite/60" data-i18n="hero.markets">Markets</p>
+                </div>
+                <div class="rounded-md bg-paper p-3">
+                  <p class="text-lg font-semibold">5</p>
+                  <p class="text-xs text-graphite/60" data-i18n="hero.steps">Steps</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="metrics" class="border-y border-black/10 bg-white">
+        <div class="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 py-4 sm:grid-cols-4 lg:px-8">
+          <div class="p-5">
+            <p class="text-3xl font-semibold text-forest" data-counter data-target="12" data-suffix="+">12+</p>
+            <p class="mt-1 text-sm text-graphite/65" data-i18n="metrics.years">Years export support</p>
+          </div>
+          <div class="p-5">
+            <p class="text-3xl font-semibold text-forest" data-counter data-target="38">38</p>
+            <p class="mt-1 text-sm text-graphite/65" data-i18n="metrics.markets">Target markets</p>
+          </div>
+          <div class="p-5">
+            <p class="text-3xl font-semibold text-forest" data-counter data-target="600" data-suffix="+">600+</p>
+            <p class="mt-1 text-sm text-graphite/65" data-i18n="metrics.skus">Product SKUs</p>
+          </div>
+          <div class="p-5">
+            <p class="text-3xl font-semibold text-forest" data-counter data-target="24" data-suffix="h">24h</p>
+            <p class="mt-1 text-sm text-graphite/65" data-i18n="metrics.response">Inquiry response</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="categories" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-amber" data-i18n="categories.eyebrow">Product categories</p>
+            <h2 class="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-i18n="categories.title">
+              Structured product catalogs for faster buyer decisions.
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-7 text-graphite/70" data-i18n="categories.copy">
+            Categories can be replaced with each client's real catalog, product parameters, certificates, downloads, and inquiry paths.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
+          <article class="category-card reveal-item">
+            <span>01</span>
+            <h3 data-i18n="categories.card1Title">Machinery Parts</h3>
+            <p data-i18n="categories.card1Copy">Precision components, replacement parts, and custom assemblies.</p>
+          </article>
+          <article class="category-card reveal-item">
+            <span>02</span>
+            <h3 data-i18n="categories.card2Title">Home Improvement</h3>
+            <p data-i18n="categories.card2Copy">Hardware, fixtures, storage, and project-ready supply ranges.</p>
+          </article>
+          <article class="category-card reveal-item">
+            <span>03</span>
+            <h3 data-i18n="categories.card3Title">Electronics Accessories</h3>
+            <p data-i18n="categories.card3Copy">Cables, adapters, housings, and consumer accessory lines.</p>
+          </article>
+          <article class="category-card reveal-item">
+            <span>04</span>
+            <h3 data-i18n="categories.card4Title">Packaging</h3>
+            <p data-i18n="categories.card4Copy">Retail packaging, shipping cartons, labels, and custom formats.</p>
+          </article>
+          <article class="category-card reveal-item">
+            <span>05</span>
+            <h3 data-i18n="categories.card5Title">Custom Sourcing</h3>
+            <p data-i18n="categories.card5Copy">Supplier matching, sample coordination, and bulk order support.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="products" class="bg-ink py-16 text-white lg:py-24">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.18em] text-mint" data-i18n="products.eyebrow">Featured products</p>
+              <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl" data-i18n="products.title">Inquiry-ready product blocks.</h2>
+            </div>
+            <p class="text-sm leading-7 text-white/65" data-i18n="products.copy">
+              Each product card is designed for WordPress or WooCommerce migration with SKU, MOQ, material, application, and direct inquiry buttons.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-5 md:grid-cols-3">
+            <article class="product-card group overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-white/30 hover:shadow-soft">
+              <div class="overflow-hidden rounded-lg">
+                <div class="product-swatch bg-[#d9f3ea] transition duration-700 ease-out group-hover:scale-105"></div>
+              </div>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-mint" data-i18n="products.card1Eyebrow">Industrial</p>
+              <h3 data-i18n="products.card1Title">Aluminum CNC Housing</h3>
+              <p data-i18n="products.card1Copy">Custom finish, tight tolerance, sample-ready production.</p>
+              <a href="#inquiry" data-i18n="products.card1Cta">Ask for specs</a>
+            </article>
+            <article class="product-card group overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-white/30 hover:shadow-soft">
+              <div class="overflow-hidden rounded-lg">
+                <div class="product-swatch bg-[#f3ead9] transition duration-700 ease-out group-hover:scale-105"></div>
+              </div>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-mint" data-i18n="products.card2Eyebrow">Packaging</p>
+              <h3 data-i18n="products.card2Title">Retail Gift Box Set</h3>
+              <p data-i18n="products.card2Copy">Rigid box, insert tray, custom print and export carton.</p>
+              <a href="#inquiry" data-i18n="products.card2Cta">Get quotation</a>
+            </article>
+            <article class="product-card group overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-white/30 hover:shadow-soft">
+              <div class="overflow-hidden rounded-lg">
+                <div class="product-swatch bg-[#d9e5f3] transition duration-700 ease-out group-hover:scale-105"></div>
+              </div>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-mint" data-i18n="products.card3Eyebrow">Accessories</p>
+              <h3 data-i18n="products.card3Title">USB-C Cable Range</h3>
+              <p data-i18n="products.card3Copy">Multiple lengths, private label packaging, bulk wholesale.</p>
+              <a href="#inquiry" data-i18n="products.card3Cta">Send inquiry</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="solutions" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
+        <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-amber" data-i18n="solutions.eyebrow">Solutions</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl" data-i18n="solutions.title">From product request to export-ready delivery.</h2>
+            <p class="mt-5 text-sm leading-7 text-graphite/70" data-i18n="solutions.copy">
+              The page can present a clear service path for clients who sell complex products and need overseas buyers to trust their process.
+            </p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2" data-reveal-group>
+            <div class="solution-card reveal-item">
+              <h3 data-i18n="solutions.card1Title">OEM and private label</h3>
+              <p data-i18n="solutions.card1Copy">Specification review, sample planning, packaging adaptation, and brand-ready supply.</p>
+            </div>
+            <div class="solution-card reveal-item">
+              <h3 data-i18n="solutions.card2Title">Wholesale programs</h3>
+              <p data-i18n="solutions.card2Copy">MOQ planning, price tier presentation, repeat order workflows, and distributor support.</p>
+            </div>
+            <div class="solution-card reveal-item">
+              <h3 data-i18n="solutions.card3Title">Quality coordination</h3>
+              <p data-i18n="solutions.card3Copy">Inspection checkpoints, documentation requests, factory photos, and pre-shipment review.</p>
+            </div>
+            <div class="solution-card reveal-item">
+              <h3 data-i18n="solutions.card4Title">Logistics support</h3>
+              <p data-i18n="solutions.card4Copy">Export packing, shipping coordination, documents, and buyer communication milestones.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="company" class="bg-paper py-16 lg:py-24">
+        <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[1fr_0.9fr] lg:px-8">
+          <div class="rounded-lg bg-white p-6 shadow-sm ring-1 ring-black/10 sm:p-8">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-forest" data-i18n="company.eyebrow">Company capability</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl" data-i18n="company.title">A professional site structure for trust, proof, and conversion.</h2>
+            <p class="mt-5 text-sm leading-7 text-graphite/70" data-i18n="company.copy">
+              This demo balances brand credibility with practical inquiry paths. It can become a WordPress homepage, product archive, product detail page, and contact flow using Astra, Blocksy, Kadence, or a licensed premium theme.
+            </p>
+          </div>
+          <div class="grid gap-3" data-reveal-group>
+            <div class="process-row reveal-item"><span>01</span><p data-i18n="company.step1">Receive buyer requirements and target market details.</p></div>
+            <div class="process-row reveal-item"><span>02</span><p data-i18n="company.step2">Match product options, MOQ, samples, and packaging requirements.</p></div>
+            <div class="process-row reveal-item"><span>03</span><p data-i18n="company.step3">Confirm specifications, pricing window, and delivery route.</p></div>
+            <div class="process-row reveal-item"><span>04</span><p data-i18n="company.step4">Coordinate inspection, export documents, and shipment updates.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="markets" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
+        <div class="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-amber" data-i18n="markets.eyebrow">Global markets</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl" data-i18n="markets.title">Multilingual structure for international buyers.</h2>
+            <p class="mt-5 text-sm leading-7 text-graphite/70" data-i18n="markets.copy">
+              The language selector can later connect to WordPress multilingual plugins, localized SEO titles, and dedicated market pages.
+            </p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="market-card"><strong>EN</strong><span data-i18n="markets.en">Global English</span></div>
+            <div class="market-card"><strong>ES</strong><span data-i18n="markets.es">Latin America</span></div>
+            <div class="market-card"><strong>FR</strong><span data-i18n="markets.fr">Europe and Africa</span></div>
+            <div class="market-card"><strong>AR</strong><span data-i18n="markets.ar">Middle East</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cases" class="border-y border-black/10 bg-white py-16 lg:py-24">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="max-w-2xl">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-forest" data-i18n="cases.eyebrow">Proof points</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl" data-i18n="cases.title">Case-style content clients can replace with real projects.</h2>
+          </div>
+          <div class="mt-10 grid gap-5 md:grid-cols-3" data-reveal-group>
+            <article class="case-card reveal-item">
+              <p data-i18n="cases.card1Eyebrow">Distributor catalog rebuild</p>
+              <h3 data-i18n="cases.card1Title">Product structure reduced quote confusion and improved response quality.</h3>
+            </article>
+            <article class="case-card reveal-item">
+              <p data-i18n="cases.card2Eyebrow">OEM packaging project</p>
+              <h3 data-i18n="cases.card2Title">Clear sample flow helped a buyer compare options before placing a trial order.</h3>
+            </article>
+            <article class="case-card reveal-item">
+              <p data-i18n="cases.card3Eyebrow">Multilingual market page</p>
+              <h3 data-i18n="cases.card3Title">Localized content supported traffic from new regional search queries.</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="mx-auto max-w-4xl px-5 py-16 lg:py-24">
+        <div class="text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-amber">FAQ</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl" data-i18n="faq.title">Questions buyers usually ask.</h2>
+        </div>
+        <div class="mt-10 divide-y divide-black/10 rounded-lg border border-black/10 bg-white">
+          <details class="faq-item" open>
+            <summary data-i18n="faq.q1">Can products be customized for our market?</summary>
+            <div class="faq-content">
+              <p data-i18n="faq.a1">Yes. The site can present OEM options, packaging choices, specification documents, and sample request steps.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">Can this become a WooCommerce website later?</summary>
+            <div class="faq-content">
+              <p data-i18n="faq.a2">Yes. Product cards can be migrated into WooCommerce product archives, inquiry buttons, quote forms, or checkout flows.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">Does the structure support SEO?</summary>
+            <div class="faq-content">
+              <p data-i18n="faq.a3">Yes. The layout supports clear headings, category pages, product pages, FAQ content, internal links, and multilingual metadata.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="inquiry" class="bg-forest py-16 text-white lg:py-24">
+        <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-mint" data-i18n="inquiry.eyebrow">Start a project</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl" data-i18n="inquiry.title">Send your product requirements.</h2>
+            <p class="mt-5 text-sm leading-7 text-white/70" data-i18n="inquiry.copy">
+              This form is a front-end demo. In WordPress, it can connect to email notifications, CRM tools, WhatsApp links, or quote request plugins.
+            </p>
+            <div class="mt-8 grid gap-3 text-sm text-white/75">
+              <p>sales@g-net.example</p>
+              <p>WhatsApp: +1 555 0198 662</p>
+              <p>Global Trade Service Center</p>
+            </div>
+          </div>
+
+          <form class="rounded-lg bg-white p-5 text-ink shadow-soft sm:p-7" data-inquiry-form>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class="field-label">
+                <span data-i18n="form.company">Company</span>
+                <input name="company" required placeholder="Your company name" data-i18n-placeholder="form.companyPlaceholder" />
+              </label>
+              <label class="field-label">
+                <span data-i18n="form.email">Email</span>
+                <input name="email" type="email" required placeholder="name@example.com" />
+              </label>
+              <label class="field-label">
+                <span data-i18n="form.interest">Product interest</span>
+                <select name="interest">
+                  <option data-i18n="categories.card1Title">Machinery Parts</option>
+                  <option data-i18n="categories.card2Title">Home Improvement</option>
+                  <option data-i18n="categories.card3Title">Electronics Accessories</option>
+                  <option data-i18n="categories.card4Title">Packaging</option>
+                  <option data-i18n="categories.card5Title">Custom Sourcing</option>
+                </select>
+              </label>
+              <label class="field-label">
+                <span data-i18n="form.market">Target market</span>
+                <input name="market" placeholder="United States, EU, Middle East..." data-i18n-placeholder="form.marketPlaceholder" />
+              </label>
+              <label class="field-label sm:col-span-2">
+                <span data-i18n="form.message">Message</span>
+                <textarea name="message" required rows="5" placeholder="Tell us your product, quantity, specs, and timeline." data-i18n-placeholder="form.messagePlaceholder"></textarea>
+              </label>
+            </div>
+            <button class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-ink px-6 py-3 text-sm font-semibold text-white transition duration-200 hover:scale-[1.02] hover:bg-graphite hover:shadow-soft disabled:cursor-wait disabled:opacity-80" type="submit" data-submit-label>
+              <span data-i18n="form.submit">Submit Inquiry</span>
+            </button>
+            <p class="mt-4 hidden rounded-md bg-mint px-4 py-3 text-sm font-medium text-forest" data-form-success>
+              <span data-i18n="form.success">Thank you. Your demo inquiry has been captured on this page.</span>
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-ink px-5 py-8 text-white lg:px-8">
+      <div class="mx-auto flex max-w-7xl flex-col gap-5 text-sm text-white/65 md:flex-row md:items-center md:justify-between">
+        <p><span class="font-semibold text-white">G-Net</span> | <span data-i18n="footer.copy">WordPress foreign trade inquiry site demo</span></p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#categories" data-i18n="nav.products">Products</a>
+          <a href="#solutions" data-i18n="nav.solutions">Solutions</a>
+          <a href="#inquiry" data-i18n="footer.contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
